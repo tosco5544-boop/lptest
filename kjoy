@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>理想の一台が、ここにある。 | 中古車販売店</title>
+    <style>
+        /* 1. 基本設定・変数 */
+        :root {
+            --navy: #002147;
+            --orange: #FF8C00;
+            --light-gray: #f4f4f4;
+            --white: #ffffff;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .btn-orange {
+            background-color: var(--orange);
+            color: var(--white);
+        }
+
+        .btn-orange:hover {
+            background-color: #e67e00;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--navy);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--orange);
+            margin: 15px auto 0;
+        }
+
+        /* 2. ヘッダー */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        .header-contact {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .tel-number {
+            font-weight: bold;
+            color: var(--navy);
+            font-size: 1.2rem;
+        }
+
+        /* 3. メインビジュアル */
+        .hero {
+            background: linear-gradient(rgba(0,33,71,0.8), rgba(0,33,71,0.8)), url('https://via.placeholder.com/1500x800') no-repeat center center/cover;
+            color: var(--white);
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* 4. 選ばれる理由 */
+        .reasons {
+            background-color: var(--light-gray);
+        }
+
+        .reason-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .reason-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .reason-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .reason-card h3 {
+            margin-bottom: 15px;
+            color: var(--navy);
+        }
+
+        /* 5. 在庫車両一覧 */
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .car-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .car-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .car-spec {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .car-price {
+            font-size: 1.5rem;
+            color: var(--orange);
+            font-weight: bold;
+        }
+
+        .car-price span {
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        /* 6. お客様の声 */
+        .testimonials {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+
+        .testimonials .section-title {
+            color: var(--white);
+        }
+
+        .testimonial-item {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* 7. FAQ (アコーディオン) */
+        details {
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        summary {
+            padding: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: var(--light-gray);
+            outline: none;
+        }
+
+        .faq-content {
+            padding: 20px;
+            background-color: var(--white);
+        }
+
+        /* 8. フッター */
+        footer {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 60px 0 20px;
+            text-align: center;
+        }
+
+        .footer-cta {
+            margin-bottom: 40px;
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .header-contact {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">NEXT DRIVE</div>
+            <div class="header-contact">
+                <div class="tel-number">📞 0120-000-000</div>
+                <a href="#contact" class="btn btn-orange">無料相談・査定</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>理想の一台が、ここにある。</h1>
+            <p>初めての車選びも安心。高品質な中古車を納得の価格で提供します。</p>
+            <a href="#contact" class="btn btn-orange">在庫状況を確認する</a>
+        </div>
+    </section>
+
+    <section class="reasons">
+        <div class="container">
+            <h2 class="section-title">当店の強み</h2>
+            <div class="reason-grid">
+                <div class="reason-card">
+                    <span class="reason-icon">💳</span>
+                    <h3>自社ローン完備</h3>
+                    <p>他社で審査が通らなかった方もご相談ください。独自の審査基準であなたのカーライフを応援します。</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-icon">🛡️</span>
+                    <h3>全車長期保証付き</h3>
+                    <p>全車両に厳しい点検と長期保証を付帯。購入後のトラブルも全国の提携工場で対応可能です。</p>
+                </div>
+                <div class="reason-card">
+                    <span class="reason-icon">✨</span>
+                    <h3>修復歴なしのみ販売</h3>
+                    <p>安全性を第一に考え、事故車・修復歴車は一切取り扱いません。高品質な車両のみを厳選しています。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="inventory">
+        <div class="container">
+            <h2 class="section-title">厳選在庫車</h2>
+            <div class="car-grid">
+                <div class="car-card">
+                    <img src="https://via.placeholder.com/400x250?text=Compact+Car" alt="車1">
+                    <div class="car-info">
+                        <div class="car-name">コンパクトハッチバック</div>
+                        <p class="car-spec">2021年式 | 1.2万km | 車検R6/10</p>
+                        <div class="car-price">98<span>万円(税込)</span></div>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="https://via.placeholder.com/400x250?text=Family+SUV" alt="車2">
+                    <div class="car-info">
+                        <div class="car-name">スタイリッシュSUV</div>
+                        <p class="car-spec">2020年式 | 2.5万km | 修復歴なし</p>
+                        <div class="car-price">245<span>万円(税込)</span></div>
+                    </div>
+                </div>
+                <div class="car-card">
+                    <img src="https://via.placeholder.com/400x250?text=Mini+Van" alt="車3">
+                    <div class="car-info">
+                        <div class="car-name">広々ミニバン</div>
+                        <p class="car-spec">2019年式 | 3.8万km | 両側スライド</p>
+                        <div class="car-price">180<span>万円(税込)</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">お客様の声</h2>
+            <div class="testimonial-item">
+                <p>「初めての車購入で不安でしたが、スタッフの方が親身にローンの相談に乗ってくれました。無事に欲しかった車に乗れて満足です！」（20代男性）</p>
+            </div>
+            <div class="testimonial-item">
+                <p>「修復歴なしという安心感が決め手でした。納車時の清掃も行き届いていて、中古車とは思えない綺麗さでした。」（30代女性）</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">よくある質問</h2>
+            <details>
+                <summary>ローンに通るか不安なのですが...</summary>
+                <div class="faq-content">
+                    当店では自社ローンを取り扱っており、過去の経歴よりも「現在の支払い能力」を重視しています。まずはお気軽にご相談ください。
+                </div>
+            </details>
+            <details>
+                <summary>購入後のアフターフォローはどうなっていますか？</summary>
+                <div class="faq-content">
+                    全車に無料保証が付帯しているほか、定期点検やオイル交換などのメンテナンスも承っております。
+                </div>
+            </details>
+            <details>
+                <summary>遠方への納車は可能ですか？</summary>
+                <div class="faq-content">
+                    はい、全国配送可能です。陸送費用についてはお住まいの地域によって異なりますので、個別にお見積りいたします。
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-cta">
+                <h2 style="margin-bottom: 20px;">まずは無料相談・査定から</h2>
+                <p style="margin-bottom: 30px;">専任スタッフがあなたの車選びを徹底サポートいたします。</p>
+                <a href="tel:0120000000" class="btn btn-orange">📞 お電話で相談する</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 NEXT DRIVE All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
